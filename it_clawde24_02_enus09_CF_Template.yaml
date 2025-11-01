@@ -1,0 +1,20 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: "Demo stack for Test/Prod pipeline"
+
+Parameters:
+  Environment:
+    Type: String
+    AllowedValues: [test, prod]
+    Default: test
+    Description: "Deployment environment (test or prod)"
+
+Resources:
+  DemoBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      BucketName: !Sub 'demo-bucket-${Environment}-${AWS::AccountId}-${AWS::Region}'
+
+Outputs:
+  BucketName:
+    Value: !Ref DemoBucket
+    Description: "Name of the bucket created"
